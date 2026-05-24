@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { onMount, createEventDispatcher } from 'svelte';
+	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-	const dispatch = createEventDispatcher<{ ready: void }>();
+	let { onready }: { onready?: () => void } = $props();
 
 	const FRAME_COUNT = 451;
 	let heroContainer: HTMLElement;
@@ -52,7 +52,7 @@
 					resize();
 				}
 				if (loadedCount === FRAME_COUNT) {
-					dispatch('ready');
+					onready?.();
 				}
 			};
 			images.push(img);
