@@ -1,8 +1,6 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 	let { children } = $props();
 	let navbar: HTMLElement;
@@ -11,7 +9,9 @@
 	let loaderVideo: HTMLVideoElement;
 	let isLoaded = $state(false);
 
-	onMount(() => {
+	onMount(async () => {
+		const { gsap } = await import('gsap');
+		const { ScrollTrigger } = await import('gsap/ScrollTrigger');
 		gsap.registerPlugin(ScrollTrigger);
 
 		// Lock scroll during loading

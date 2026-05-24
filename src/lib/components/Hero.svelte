@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 	let { onready }: { onready?: () => void } = $props();
 
@@ -9,7 +7,9 @@
 	let heroContainer: HTMLElement;
 	let canvas: HTMLCanvasElement;
 
-	onMount(() => {
+	onMount(async () => {
+		const { gsap } = await import('gsap');
+		const { ScrollTrigger } = await import('gsap/ScrollTrigger');
 		gsap.registerPlugin(ScrollTrigger);
 
 		const ctx = canvas.getContext('2d')!;
