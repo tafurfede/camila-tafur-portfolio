@@ -1,1 +1,9 @@
 @import 'tailwindcss';
+
+@theme {
+	--color-canvas: #EBECE9;
+}
+
+html, body {
+	background-color: var(--color-canvas);
+}
