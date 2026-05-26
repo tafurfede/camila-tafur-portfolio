@@ -3,7 +3,7 @@
 
 	let { onready }: { onready?: () => void } = $props();
 
-	const FRAME_COUNT = 451;
+	const FRAME_COUNT = 241;
 	let heroContainer: HTMLElement;
 	let canvas: HTMLCanvasElement;
 

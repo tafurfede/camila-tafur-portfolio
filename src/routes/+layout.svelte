@@ -122,9 +122,9 @@
 <nav bind:this={navbar} class="floating-nav">
 	<span class="nav-name">CAMILA TAFUR</span>
 	<div class="nav-links">
-		<a href="/">PROJECTS</a>
-		<a href="/">ABOUT</a>
-		<a href="/">CONTACT</a>
+		<a href="/projects">PROJECTS</a>
+		<a href="/about">ABOUT</a>
+		<a href="/contact">CONTACT</a>
 	</div>
 </nav>
 
